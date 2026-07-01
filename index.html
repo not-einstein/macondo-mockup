@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macondo Coffee Roasters | Coffee, Breakfast, Lunch y Más — Miami</title>
+<meta name="description" content="Follow the yellow butterflies. Miami-roasted Colombian specialty coffee from small farms. Order delivery via Grubhub, Uber Eats & DoorDash, or shop our beans online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* home hero */
+  .hero{
+    position:relative;overflow:hidden;color:var(--cream);
+    background:
+      radial-gradient(1200px 600px at 85% -10%,rgba(245,180,31,.16),transparent 60%),
+      radial-gradient(900px 500px at -10% 110%,rgba(196,86,44,.18),transparent 55%),
+      linear-gradient(160deg,var(--green-deep) 0%,var(--green) 55%,#0D4433 100%);
+  }
+  .hero-inner{
+    max-width:1280px;margin:0 auto;position:relative;z-index:2;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+    padding:100px 28px 116px;
+  }
+  .hero h1{font-size:clamp(2.7rem,5.4vw,4.8rem);letter-spacing:-.015em;line-height:1.03}
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:700}
+  .hero p.lead{margin:26px 0 38px;font-size:1.14rem;max-width:34rem;opacity:.88}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+  .hero-badges{display:flex;gap:30px;margin-top:56px;flex-wrap:wrap}
+  .hero-badge{display:flex;align-items:center;gap:12px;font-size:.85rem;opacity:.9}
+  .hero-badge svg{width:30px;height:30px;flex:none;color:var(--gold)}
+  .hero-visual{position:relative;display:flex;justify-content:center}
+  .cup-card{
+    position:relative;width:min(430px,100%);aspect-ratio:4/5;border-radius:30px;
+    background:linear-gradient(170deg,#14523F,#0B3327);
+    border:1px solid rgba(245,180,31,.3);box-shadow:var(--shadow-lg);overflow:hidden;
+  }
+  .cup-card img{width:100%;height:100%;object-fit:cover;opacity:.94}
+  .cup-card .tag{
+    position:absolute;left:18px;bottom:18px;right:18px;
+    background:rgba(9,42,32,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(245,180,31,.35);border-radius:16px;padding:14px 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .cup-card .tag b{font-family:'Fraunces',serif;font-size:1rem;color:var(--gold-hi)}
+  .cup-card .tag span{font-size:.75rem;opacity:.85}
+  @media (max-width:880px){
+    .hero-inner{grid-template-columns:1fr;padding:68px 20px 88px;gap:40px}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">
+  <svg viewBox="0 0 100 100" width="15" height="15" aria-hidden="true"><use href="#mariposa"/></svg>
+  Now on <strong>Grubhub</strong>, Uber Eats &amp; DoorDash — your Macondo favorites, delivered <strong lang="es">y más!</strong>
+</div>
+
+<header class="site">
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="logo" aria-label="Macondo Coffee Roasters home">
+      <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#mariposa"/></svg>
+      <span class="logo-text"><span class="name">MACONDO</span><span class="sub">Coffee Roasters</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="shop.html">Shop Coffee</a></li>
+      <li><a href="catering.html">Catering</a></li>
+      <li><a href="locations.html">Locations</a></li>
+      <li><a href="about.html">Our Story</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="cart-btn" aria-label="Cart" onclick="openCart()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 12.5a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="cart-count">0</span>
+      </button>
+      <button class="btn btn-gold btn-sm" onclick="openModal()">Order Now</button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" onclick="openMobile()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mmenu" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="m-close" aria-label="Close menu" onclick="closeMobile()" style="position:absolute;top:22px;right:26px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="26" height="26" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <a href="index.html" aria-current="page">Home</a>
+  <a href="menu.html">Menu</a>
+  <a href="shop.html">Shop Coffee</a>
+  <a href="catering.html">Catering</a>
+  <a href="locations.html">Locations</a>
+  <a href="about.html">Our Story</a>
+  <button class="btn btn-gold" style="margin-top:26px" onclick="closeMobile();openModal()">Order Now</button>
+</div>
+
+<!-- ══ Hero ══ -->
+<div class="hero">
+  <span class="butterfly"    style="top:12%;left:6%;width:54px"><svg viewBox="0 0 100 100" width="54" aria-hidden="true"><use href="#mariposa"/></svg></span>
+  <span class="butterfly b2" style="top:24%;right:9%;width:38px"><svg viewBox="0 0 100 100" width="38" aria-hidden="true"><use href="#mariposa"/></svg></span>
+  <span class="butterfly b3" style="bottom:26%;left:14%;width:30px"><svg viewBox="0 0 100 100" width="30" aria-hidden="true"><use href="#mariposa"/></svg></span>
+  <span class="butterfly b4" style="top:56%;right:20%;width:24px"><svg viewBox="0 0 100 100" width="24" aria-hidden="true"><use href="#mariposa"/></svg></span>
+
+  <div class="hero-inner">
+    <div>
+      <span class="kicker">Miami-Roasted · 100% Colombian</span>
+      <h1>Coffee, breakfast, lunch <em lang="es">y&nbsp;más!</em></h1>
+      <p class="lead">
+        Specialty coffee from small Colombian farms, roasted every week in our Doral
+        facility. Now delivered to your door — or waiting for you at six cafés from
+        Miami to Tampa Bay.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-gold" onclick="openModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>
+          Order Delivery
+        </button>
+        <a class="btn btn-outline" href="shop.html">Shop Coffee Beans</a>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C8 6 5 9 5 13a7 7 0 0 0 14 0c0-4-3-7-7-11z"/></svg>
+          Small-farm sourced,<br>sustainably partnered
+        </div>
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          Roasted weekly<br>in Miami
+        </div>
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l4-5h10l4 5M3 9h18M3 9v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9"/></svg>
+          6 cafés, Miami<br>to Tampa Bay
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="cup-card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=900&auto=format&fit=crop"
+             alt="Macondo latte" loading="lazy" onerror="this.style.display='none'">
+        <div class="tag">
+          <div>
+            <b>Signature Colombian Roast</b><br>
+            <span>roasted this week in Doral</span>
+          </div>
+          <svg viewBox="0 0 100 100" width="40" aria-hidden="true"><use href="#mariposa"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="margin-bottom:-2px">
+    <path d="M0,40 C240,80 480,0 720,25 C960,50 1200,10 1440,45 L1440,70 L0,70 Z" fill="#FAF4E8"/>
+  </svg>
+</div>
+
+<!-- ══ Ordering / delivery ══ -->
+<section id="order">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker dark">Delivery &amp; Pickup</span>
+      <h2>Your Macondo favorites, <em>delivered</em></h2>
+      <p>Order from any café on the platform you already love — or order direct from us
+         for pickup. One menu, everywhere.</p>
+    </div>
+
+    <div class="platforms">
+      <div class="platform reveal">
+        <div class="p-logo"><span class="p-dot" style="background:var(--grubhub)"></span>Grubhub</div>
+        <div class="p-note">Full café menu on Grubhub Marketplace — breakfast, lunch, coffee y más, delivered fast.</div>
+        <button class="p-link" onclick="toast('Mockup — will link to the Grubhub storefront')">Order on Grubhub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="platform reveal">
+        <div class="p-logo"><span class="p-dot" style="background:var(--ubereats)"></span>Uber&nbsp;Eats</div>
+        <div class="p-note">Delivery from your nearest Macondo café, tracked to your door in real time.</div>
+        <button class="p-link" onclick="toast('Mockup — will link to the Uber Eats storefront')">Order on Uber Eats
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="platform reveal">
+        <div class="p-logo"><span class="p-dot" style="background:var(--doordash)"></span>DoorDash</div>
+        <div class="p-note">DashPass-eligible delivery across Miami, Kendall, Doral and beyond.</div>
+        <button class="p-link" onclick="toast('Mockup — will link to the DoorDash storefront')">Order on DoorDash
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="platform direct reveal">
+        <div class="p-logo"><svg viewBox="0 0 100 100" width="20" height="20" aria-hidden="true"><use href="#mariposa"/></svg> Order Direct</div>
+        <div class="p-note">Order pickup or shop coffee beans straight from Macondo — freshest hand-off, best value.</div>
+        <button class="p-link" onclick="toast('Mockup — direct online ordering flow')">Start an order
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mock-note reveal">
+      <span class="mock-pill">Mockup note</span>
+      <span>Platform tiles connect to each marketplace via custom integration (Grubhub developer
+      API) — menus, prices and store hours sync automatically from one dashboard, so every
+      location updates in one place.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Menu categories ══ -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker dark">The Menu</span>
+      <h2>Breakfast served <em>all day</em></h2>
+      <p>Arepas, bowls, sandwiches, pizza y más — the full menu, at every location and on
+         every delivery app.</p>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-tile reveal" href="menu.html#breakfast">
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        <h3>Breakfast</h3><span>All day · arepas, pancakes, bowls</span>
+      </a>
+      <a class="cat-tile reveal" href="menu.html#sandwiches">
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        <h3>Sandwiches &amp; Wraps</h3><span>Crispy pockets, burgers, wraps</span>
+      </a>
+      <a class="cat-tile reveal" href="menu.html#bowls">
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        <h3>Bowls &amp; Salads</h3><span>Mi Tierra, Thai Salmon y más</span>
+      </a>
+      <a class="cat-tile reveal" href="menu.html#pizza">
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        <h3>Pizza &amp; Empanadas</h3><span>Plus lunch combos on weekdays</span>
+      </a>
+    </div>
+    <div class="reveal" style="text-align:center;margin-top:44px">
+      <a class="btn btn-green" href="menu.html">View Full Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Shop teaser ══ -->
+<section style="background:linear-gradient(180deg,var(--cream) 0%,var(--cream-warm) 100%)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker dark">Shop Coffee</span>
+      <h2>Roasted this week. <em>Shipped to you.</em></h2>
+      <p>Whole-bean Colombian coffee straight from our Doral roastery — every bag supports
+         the small farms we partner with year after year.</p>
+    </div>
+    <div class="shop-grid" id="featuredGrid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+    <div class="reveal" style="text-align:center;margin-top:44px">
+      <a class="btn btn-green" href="shop.html">Shop All Coffee</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Story teaser ══ -->
+<section class="dark-sec">
+  <span class="butterfly"    style="top:10%;right:6%;width:46px"><svg viewBox="0 0 100 100" width="46" aria-hidden="true"><use href="#mariposa"/></svg></span>
+  <span class="butterfly b3" style="bottom:14%;left:5%;width:32px"><svg viewBox="0 0 100 100" width="32" aria-hidden="true"><use href="#mariposa"/></svg></span>
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:0">
+          <span class="kicker" lang="es">Nuestra Historia</span>
+          <h2>A town called <em>Macondo</em></h2>
+          <p>Named for the mythical village of Gabriel García Márquez, Macondo is where
+             Colombian tradition meets Miami energy. In Gabo's <em lang="es">Cien años de
+             soledad</em>, yellow butterflies announced that love was near — in our cafés,
+             they announce the coffee is ready.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>6</b><span>Cafés</span></div>
+          <div class="stat"><b>100%</b><span>Colombian</span></div>
+          <div class="stat"><b>52</b><span>Roasts / Year</span></div>
+        </div>
+        <div style="margin-top:38px">
+          <a class="btn btn-gold" href="about.html">Read Our Story</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="frame">
+          <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=900&auto=format&fit=crop"
+               alt="Freshly roasted Colombian coffee beans" loading="lazy" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Catering teaser ══ -->
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <div class="frame landscape">
+          <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1000&auto=format&fit=crop"
+               alt="Catering breakfast spread" loading="lazy" onerror="this.style.display='none'">
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:0">
+          <span class="kicker dark">Catering</span>
+          <h2>Bring Macondo to <em>your next event</em></h2>
+          <p>Breakfast sandwich boxes, Latin breakfast spreads with arepas and pan de bonos,
+             empanadas by the ten — and boxes of hot Macondo coffee for the whole room.</p>
+        </div>
+        <div style="margin-top:32px">
+          <a class="btn btn-green" href="catering.html">See Catering Menu</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Locations ══ -->
+<section style="background:var(--cream-warm)" id="locations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker dark">Find Us</span>
+      <h2>Six cafés, <em>one familia</em></h2>
+      <p>Every location roast-fresh, butterfly-approved, and on your favorite delivery app.</p>
+    </div>
+    <div class="loc-grid" id="locGrid"></div>
+    <div style="margin-top:56px" id="franchise">
+      <div class="band reveal">
+        <span class="butterfly b2" style="top:14px;right:10%;width:42px"><svg viewBox="0 0 100 100" width="42" aria-hidden="true"><use href="#mariposa"/></svg></span>
+        <div>
+          <h2>Bring Macondo to <em>your neighborhood</em></h2>
+          <p>Join a growing familia of franchise owners. Proven café model, weekly-roasted
+             supply from our Doral facility, and marketing plus delivery-platform integration
+             handled for you.</p>
+        </div>
+        <button class="btn btn-gold" onclick="toast('Mockup — franchise inquiry form')">Request Franchise Info</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Footer ══ -->
+<footer class="site">
+  <div class="news">
+    <div>
+      <h2>Join the <em lang="es">mariposa</em> list</h2>
+      <p>New roasts, café openings and subscriber-only offers. No spam — solo lo bueno.</p>
+    </div>
+    <form class="news-form" onsubmit="event.preventDefault();toast('Mockup — newsletter signup');this.reset()">
+      <input type="email" placeholder="you@email.com" aria-label="Email address" required>
+      <button class="btn btn-gold" type="submit">Subscribe</button>
+    </form>
+  </div>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="index.html" class="logo">
+        <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#mariposa"/></svg>
+        <span class="logo-text"><span class="name">MACONDO</span><span class="sub">Coffee Roasters</span></span>
+      </a>
+      <p>Miami-based specialty coffee roaster and café. Beans imported from small farms in
+         Colombia, roasted weekly in Doral.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram" onclick="event.preventDefault();toast('Mockup — Instagram')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="Facebook" onclick="event.preventDefault();toast('Mockup — Facebook')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1z" transform="scale(.92) translate(1 1)"/></svg></a>
+        <a href="#" aria-label="TikTok" onclick="event.preventDefault();toast('Mockup — TikTok')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4c.5 2.5 2.5 4.5 5 5"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="locations.html">Doral · Roastery</a></li>
+        <li><a href="locations.html">Little Havana</a></li>
+        <li><a href="locations.html">Downtown Miami</a></li>
+        <li><a href="locations.html">Kendall</a></li>
+        <li><a href="locations.html">Pinecrest</a></li>
+        <li><a href="locations.html">Wesley Chapel</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Order</h4>
+      <ul>
+        <li><a href="index.html#order">Grubhub</a></li>
+        <li><a href="index.html#order">Uber Eats</a></li>
+        <li><a href="index.html#order">DoorDash</a></li>
+        <li><a href="shop.html">Shop Coffee Beans</a></li>
+        <li><a href="menu.html">Full Menu</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="catering.html">Catering</a></li>
+        <li><a href="index.html#franchise">Franchising</a></li>
+        <li><a href="#" onclick="event.preventDefault();toast('Mockup — contact page')">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Macondo Coffee Roasters. All rights reserved.</span>
+    <span>Website mockup — SynC</span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+  // featured products (first 3 real store items)
+  document.getElementById('featuredGrid').innerHTML = PRODUCTS.slice(0, 3).map(p => `
+    <div class="product reveal in">
+      <div class="bag"><span class="roast-pill">${p.pill}</span>${bagSVG(p.bag)}</div>
+      <div class="p-body">
+        <h3>${p.name}</h3>
+        <div class="p-notes">${p.notes}</div>
+        <div class="p-row">
+          <span class="price">$${p.price.toFixed(2)}</span>
+          <button class="add-btn" onclick="addToCart('${p.name}')">Add to Cart</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  // locations
+  const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+  document.getElementById('locGrid').innerHTML = LOCATIONS.map(l => `
+    <div class="loc reveal in">
+      <h3>${pin}${l.name}</h3>
+      <a class="addr" href="https://maps.google.com/?q=${encodeURIComponent(l.addr)}" target="_blank" rel="noopener">${l.addr}</a>
+      <div class="hours">${l.hours}</div>
+      <div class="loc-foot">
+        <a class="tel" href="tel:${l.tel.replace(/-/g,'')}">${l.tel}</a>
+        <button class="loc-order" onclick="openModal()">Order from here</button>
+      </div>
+    </div>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catering | Macondo Coffee Roasters — Miami</title>
+<meta name="description" content="Macondo catering — breakfast sandwich boxes, Latin breakfast with arepas and pan de bonos, empanadas by the ten, and boxes of hot Colombian coffee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="announce">
+  <svg viewBox="0 0 100 100" width="15" height="15" aria-hidden="true"><use href="#mariposa"/></svg>
+  Now on <strong>Grubhub</strong>, Uber Eats &amp; DoorDash — your Macondo favorites, delivered <strong lang="es">y más!</strong>
+</div>
+
+<header class="site">
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="logo" aria-label="Macondo Coffee Roasters home">
+      <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#mariposa"/></svg>
+      <span class="logo-text"><span class="name">MACONDO</span><span class="sub">Coffee Roasters</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="shop.html">Shop Coffee</a></li>
+      <li><a href="catering.html" aria-current="page">Catering</a></li>
+      <li><a href="locations.html">Locations</a></li>
+      <li><a href="about.html">Our Story</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="cart-btn" aria-label="Cart" onclick="openCart()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 12.5a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="cart-count">0</span>
+      </button>
+      <button class="btn btn-gold btn-sm" onclick="openModal()">Order Now</button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" onclick="openMobile()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mmenu" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="m-close" aria-label="Close menu" onclick="closeMobile()" style="position:absolute;top:22px;right:26px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="26" height="26" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <a href="index.html">Home</a>
+  <a href="menu.html">Menu</a>
+  <a href="shop.html">Shop Coffee</a>
+  <a href="catering.html" aria-current="page">Catering</a>
+  <a href="locations.html">Locations</a>
+  <a href="about.html">Our Story</a>
+  <button class="btn btn-gold" style="margin-top:26px" onclick="closeMobile();openModal()">Order Now</button>
+</div>
+
+<!-- ══ Page hero ══ -->
+<div class="page-hero">
+  <span class="butterfly"    style="top:16%;left:8%;width:44px"><svg viewBox="0 0 100 100" width="44" aria-hidden="true"><use href="#mariposa"/></svg></span>
+  <span class="butterfly b2" style="top:32%;right:10%;width:32px"><svg viewBox="0 0 100 100" width="32" aria-hidden="true"><use href="#mariposa"/></svg></span>
+  <span class="kicker">Catering</span>
+  <h1>Feed the whole <em>familia</em></h1>
+  <p>Breakfast boxes, arepas and empanadas by the ten, and hot Colombian coffee for the
+     whole room — for offices, events and celebrations across South Florida.</p>
+  <div class="actions">
+    <a class="btn btn-gold" href="#inquiry">Request Catering</a>
+    <a class="btn btn-outline" href="menu.html">See Café Menu</a>
+  </div>
+</div>
+<svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,40 C240,80 480,0 720,25 C960,50 1200,10 1440,45 L1440,70 L0,70 Z" fill="#FAF4E8"/>
+</svg>
+
+<!-- ══ Breakfast packages ══ -->
+<section style="padding-top:70px;padding-bottom:60px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker dark">Catering Menu</span>
+      <h2>Breakfast</h2>
+    </div>
+    <div class="cater-grid">
+      <div class="cater-card reveal">
+        <div class="cc-top"><h3>10 Breakfast Sandwiches</h3><span class="cc-price">$135</span></div>
+        <p class="cc-note">Mix and match from:</p>
+        <ul>
+          <li>Egg &amp; Cheese Sandwich — choice of french baguette, wheat baguette or croissant</li>
+          <li>El Gringo Wrap — choice of turkey, bacon or ham</li>
+        </ul>
+        <button class="btn btn-outline-dark btn-sm" onclick="toast('Mockup — catering order flow')">Add to Catering Order</button>
+      </div>
+      <div class="cater-card reveal">
+        <div class="cc-top"><h3>Latin Breakfast</h3><span class="cc-price">$130</span></div>
+        <ul>
+          <li>10 traditional arepas with cheese and scrambled eggs</li>
+          <li>10 tequeños</li>
+          <li>10 pan de bonos</li>
+        </ul>
+        <button class="btn btn-outline-dark btn-sm" onclick="toast('Mockup — catering order flow')">Add to Catering Order</button>
+      </div>
+      <div class="cater-card reveal">
+        <div class="cc-top"><h3>Light Breakfast</h3><span class="cc-price">from $100</span></div>
+        <ul>
+          <li>10 Homemade Oatmeals — $100</li>
+          <li>10 Açaí Bowls — $140</li>
+          <li>5 Homemade Oatmeals + 5 Açaí Bowls — $120</li>
+        </ul>
+        <button class="btn btn-outline-dark btn-sm" onclick="toast('Mockup — catering order flow')">Add to Catering Order</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Lunch packages ══ -->
+<section style="padding-top:0;padding-bottom:60px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Lunch</h2>
+    </div>
+    <div class="cater-grid">
+      <div class="cater-card reveal">
+        <div class="cc-top"><h3>10 Sandwiches / Wraps</h3><span class="cc-price">$140</span></div>
+        <p class="cc-note">Mix and match from:</p>
+        <ul>
+          <li>House Special Wrap</li>
+          <li>Italian Chicken</li>
+          <li>Mamma Mia</li>
+          <li>Sweet &amp; Salty</li>
+        </ul>
+        <button class="btn btn-outline-dark btn-sm" onclick="toast('Mockup — catering order flow')">Add to Catering Order</button>
+      </div>
+      <div class="cater-card reveal">
+        <div class="cc-top"><h3>10 Argentinian Empanadas</h3><span class="cc-price">$40</span></div>
+        <ul>
+          <li>Choice of chicken, beef, spinach, ham &amp; cheese, bacon egg &amp; cheese</li>
+        </ul>
+        <button class="btn btn-outline-dark btn-sm" onclick="toast('Mockup — catering order flow')">Add to Catering Order</button>
+      </div>
+      <div class="cater-card reveal">
+        <div class="cc-top"><h3>10 Colombian Empanadas</h3><span class="cc-price">$25</span></div>
+        <ul>
+          <li>Choice of beef, chicken, cheese</li>
+        </ul>
+        <button class="btn btn-outline-dark btn-sm" onclick="toast('Mockup — catering order flow')">Add to Catering Order</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Coffee boxes ══ -->
+<section class="dark-sec" style="padding-top:80px;padding-bottom:80px">
+  <span class="butterfly b2" style="top:12%;right:7%;width:40px"><svg viewBox="0 0 100 100" width="40" aria-hidden="true"><use href="#mariposa"/></svg></span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Y el Café</span>
+      <h2>Hot coffee, <em>by the box</em></h2>
+      <p>Freshly brewed Macondo coffee, ready to pour — the reason people show up to the meeting.</p>
+    </div>
+    <div class="cater-grid" style="max-width:760px">
+      <div class="cater-card reveal">
+        <div class="cc-top"><h3>128 oz Box of Hot Coffee</h3><span class="cc-price">$34</span></div>
+        <ul><li>Serves a big room — cups, lids, sugar and cream on request</li></ul>
+        <button class="btn btn-outline-dark btn-sm" onclick="toast('Mockup — catering order flow')">Add to Catering Order</button>
+      </div>
+      <div class="cater-card reveal">
+        <div class="cc-top"><h3>96 oz Box of Hot Coffee</h3><span class="cc-price">$28</span></div>
+        <ul><li>Perfect for smaller meetings and gatherings</li></ul>
+        <button class="btn btn-outline-dark btn-sm" onclick="toast('Mockup — catering order flow')">Add to Catering Order</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Inquiry form ══ -->
+<section id="inquiry">
+  <div class="wrap-narrow">
+    <div class="sec-head center reveal">
+      <span class="kicker dark">Let's Plan It</span>
+      <h2>Request <em>catering</em></h2>
+      <p>Tell us about your event and we'll get back to you with a quote. (Mockup form — no
+         request is actually sent.)</p>
+    </div>
+    <div class="form-card reveal">
+      <form onsubmit="event.preventDefault();toast('Mockup — catering request sent! We\'ll be in touch.');this.reset()">
+        <div class="form-grid">
+          <div class="field"><label for="cName">Name</label><input id="cName" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" placeholder="you@email.com" required></div>
+          <div class="field"><label for="cPhone">Phone</label><input id="cPhone" type="tel" placeholder="(305) 555-0123"></div>
+          <div class="field"><label for="cDate">Event date</label><input id="cDate" type="date"></div>
+          <div class="field"><label for="cLoc">Pickup café</label>
+            <select id="cLoc">
+              <option>Doral · Roastery</option><option>Little Havana</option><option>Downtown Miami</option>
+              <option>Kendall</option><option>Pinecrest</option><option>Wesley Chapel</option>
+            </select>
+          </div>
+          <div class="field"><label for="cSize">Group size</label><input id="cSize" type="number" min="1" placeholder="20"></div>
+          <div class="field full"><label for="cNotes">What would you like?</label><textarea id="cNotes" placeholder="e.g. 2× Latin Breakfast, 1× 128oz coffee box for Friday 9am…"></textarea></div>
+        </div>
+        <button class="btn btn-gold" type="submit" style="width:100%;margin-top:24px">Send Catering Request</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Footer ══ -->
+<footer class="site">
+  <div class="news">
+    <div>
+      <h2>Join the <em lang="es">mariposa</em> list</h2>
+      <p>New roasts, café openings and subscriber-only offers. No spam — solo lo bueno.</p>
+    </div>
+    <form class="news-form" onsubmit="event.preventDefault();toast('Mockup — newsletter signup');this.reset()">
+      <input type="email" placeholder="you@email.com" aria-label="Email address" required>
+      <button class="btn btn-gold" type="submit">Subscribe</button>
+    </form>
+  </div>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="index.html" class="logo">
+        <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#mariposa"/></svg>
+        <span class="logo-text"><span class="name">MACONDO</span><span class="sub">Coffee Roasters</span></span>
+      </a>
+      <p>Miami-based specialty coffee roaster and café. Beans imported from small farms in
+         Colombia, roasted weekly in Doral.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram" onclick="event.preventDefault();toast('Mockup — Instagram')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="Facebook" onclick="event.preventDefault();toast('Mockup — Facebook')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1z" transform="scale(.92) translate(1 1)"/></svg></a>
+        <a href="#" aria-label="TikTok" onclick="event.preventDefault();toast('Mockup — TikTok')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4c.5 2.5 2.5 4.5 5 5"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="locations.html">Doral · Roastery</a></li>
+        <li><a href="locations.html">Little Havana</a></li>
+        <li><a href="locations.html">Downtown Miami</a></li>
+        <li><a href="locations.html">Kendall</a></li>
+        <li><a href="locations.html">Pinecrest</a></li>
+        <li><a href="locations.html">Wesley Chapel</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Order</h4>
+      <ul>
+        <li><a href="index.html#order">Grubhub</a></li>
+        <li><a href="index.html#order">Uber Eats</a></li>
+        <li><a href="index.html#order">DoorDash</a></li>
+        <li><a href="shop.html">Shop Coffee Beans</a></li>
+        <li><a href="menu.html">Full Menu</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="catering.html">Catering</a></li>
+        <li><a href="index.html#franchise">Franchising</a></li>
+        <li><a href="#" onclick="event.preventDefault();toast('Mockup — contact page')">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Macondo Coffee Roasters. All rights reserved.</span>
+    <span>Website mockup — SynC</span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
